@@ -1,3 +1,9 @@
+## v0.26.0 — Identidad urbana
+
+- Rótulos legibles en el taller y el garaje que orientan la primera salida del Carmel.
+- Zócalos cerámicos y toldos en tres fachadas existentes de Gràcia; portales y cornisas en cuatro manzanas del Eixample.
+- Cubiertas escalonadas sobre tres naves del puerto. La decoración comparte la malla estática y no modifica calzadas, colisiones ni vehículos.
+
 ## v0.25.0 — Transiciones del Carmel
 
 - Señales de curva tras el taller. El arcén frena el movimiento hacia fuera de la calle y marca el borde sin simular un choque ni dañar el coche. Las fachadas conservan su colisión.

@@ -1334,7 +1334,7 @@ function buildStreetLevelArt1122(g){
 export const CARMEL_VISUAL_PASS_1123=Object.freeze({houses:8,shopSigns:3,street:'El Carmel · 1984'});
 const SHOP_GLYPHS_1123=Object.freeze({
  A:['010','101','111','101','101'],B:['110','101','110','101','110'],E:['111','100','110','100','111'],
- I:['111','010','010','010','111'],L:['100','100','100','100','111'],Q:['010','101','101','111','011'],
+ G:['011','100','101','101','011'],I:['111','010','010','010','111'],J:['001','001','001','101','010'],L:['100','100','100','100','111'],Q:['010','101','101','111','011'],
  R:['110','101','110','101','101'],S:['011','100','010','001','110'],T:['111','010','010','010','010'],U:['101','101','101','101','111']
 });
 function pixelShopName1123(g,label,x,y,z,pixel,color){
@@ -1446,8 +1446,63 @@ function buildDistrictCorridors019(g){
  }
 }
 
+// The first journey and the main destinations have a common architectural
+// language. Every piece is attached to an existing facade or roof: these are
+// landmarks seen from the road, not new buildings or invisible obstacles.
+export const CITY_LANDMARKS_026=Object.freeze({carmel:2,gracia:3,eixample:4,port:3});
+function buildCityLandmarks026(g){
+ const iron=[67,75,72],cream=[211,192,156],terracotta=[157,91,67];
+ // The two useful Carmel destinations are readable at driving distance.
+ for(const {x,z,w,d,h,label,color} of [
+  {x:WORKSHOP_LOCATION[0],z:WORKSHOP_LOCATION[1]+19,w:19,d:12,h:6.4,label:'TALLER',color:terracotta},
+  {x:-22,z:192,w:23,d:13,h:6.9,label:'GARAJE',color:[89,110,105]}
+ ]){
+  const y=cityElevation(x,z),front=z-d/2;
+  g.box(x,y+h+.34,z,w+1,.46,d+1,[105,93,79]);
+  g.box(x,y+h+.65,front-.35,w*.74,.91,.21,iron);
+  g.box(x,y+h+.65,front-.48,w*.71,.71,.08,color);
+  pixelShopName1123(g,label,x-label.length*.46,y+h+.42,front-.55,.23,cream);
+  for(const side of [-1,1]){
+   g.box(x+side*(w/2-.48),y+3.1,front-.19,.48,5.7,.47,cream);
+   g.box(x+side*(w/2-.48),y+6.05,front-.4,.84,.25,.75,terracotta);
+  }
+ }
+ // Gràcia: three distinct ground-floor ceramic bands and shallow awnings.
+ for(const [i,[x,z]] of DISTRICT_CORRIDORS_019.gracia.entries()){
+  const y=cityElevation(x,z),w=22+(i%3)*4,front=z+9;
+  const tile=i===0?[79,125,123]:i===1?[122,93,77]:[93,115,94];
+  for(let j=0;j<9;j++)g.box(x-w*.37+j*w*.092,y+.72,front+.38,w*.088,1.18,.12,j%3===0?cream:tile);
+  g.box(x,y+4.28,front+1.05,w*.64,.18,1.52,[178,145,105]);
+  g.box(x,y+4.19,front+1.88,w*.65,.14,.16,iron);
+  for(const side of [-1,1])g.box(x+side*w*.33,y+2.72,front+.35,.34,3.3,.35,cream);
+ }
+ // Eixample: repeated arcades and roof corners form a continuous avenue rhythm.
+ for(let i=0;i<4;i++){
+  const x=eixamplePlotX(i),z=36,y=cityElevation(x,z),front=z+19;
+  for(const side of [-1,1]){
+   g.box(x+side*18.3,y+12,front+.25,.9,23,.76,[182,164,135]);
+   g.box(x+side*18.3,y+23.8,front+.55,1.7,.85,1.15,terracotta);
+  }
+  for(const bay of [-1,0,1]){
+   const bx=x+bay*10.6;
+   g.box(bx,y+4.4,front+.18,7.1,.53,.55,cream);
+   g.box(bx,y+2.13,front+.31,.45,3.9,.42,iron);
+   for(const side of [-1,1])g.box(bx+side*3.65,y+2.2,front+.27,.43,4.0,.46,cream);
+  }
+ }
+ // Port: a compact repeated sawtooth silhouette above three existing sheds.
+ for(const i of [0,2,4]){
+  const x=-950+(i%2)*325,z=portWarehouseZ(i),y=cityElevation(x,z),h=10+(i%3)*2;
+  for(let bay=-2;bay<=2;bay++){
+   const bx=x+bay*9;
+   g.taperedBox(bx,y+h+.04,z-3,[8.7,12],[6.4,9.4],y+h+2.15,[108,117,113]);
+   g.box(bx,y+h+2.16,z-3,6.5,.26,9.5,[154,133,105]);
+  }
+ }
+}
+
 export function buildCity(){
- const g=new Builder();buildHillside(g);buildStreetSurfaces(g);buildCarmelBendSigns(g);buildRoadFinishes(g);buildHousing(g);buildNeighborhoodDetails(g);buildCarmelWorkshop(g);buildVerenneGarage(g);buildPeriodStreetscape(g);buildViewpoint(g);buildGuinardoGateway(g);buildGraciaGateway(g);buildGraciaRow(g);buildStreetSpaces(g);buildCarmelPromenade(g);buildEixampleGateway(g);buildPortGateway(g);buildMontjuicGateway(g);buildFacadeFinishes(g);buildCarmelGraciaArtPass(g);buildStreetArt113(g);buildAmbient114(g);buildArchitecturalPass117(g);buildFacadeMaterials118(g);buildRooftopSilhouettes1119(g);buildCarmelPanorama1120(g);buildDistrictIdentity1121(g);buildStreetLevelArt1122(g);buildCarmelVisualPass1123(g);buildDistrictCorridors019(g);buildStreetDetails119(g);buildSecretMarkers(g);buildContactFigures(g);return g.finish();
+ const g=new Builder();buildHillside(g);buildStreetSurfaces(g);buildCarmelBendSigns(g);buildRoadFinishes(g);buildHousing(g);buildNeighborhoodDetails(g);buildCarmelWorkshop(g);buildVerenneGarage(g);buildPeriodStreetscape(g);buildViewpoint(g);buildGuinardoGateway(g);buildGraciaGateway(g);buildGraciaRow(g);buildStreetSpaces(g);buildCarmelPromenade(g);buildEixampleGateway(g);buildPortGateway(g);buildMontjuicGateway(g);buildFacadeFinishes(g);buildCarmelGraciaArtPass(g);buildStreetArt113(g);buildAmbient114(g);buildArchitecturalPass117(g);buildFacadeMaterials118(g);buildRooftopSilhouettes1119(g);buildCarmelPanorama1120(g);buildDistrictIdentity1121(g);buildStreetLevelArt1122(g);buildCarmelVisualPass1123(g);buildDistrictCorridors019(g);buildCityLandmarks026(g);buildStreetDetails119(g);buildSecretMarkers(g);buildContactFigures(g);return g.finish();
 }
 
 // Capture the structural boxes through the same authored builders that draw
