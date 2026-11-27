@@ -1418,10 +1418,11 @@ function buildCarmelVisualPass1123(g){
   }
   // Narrow downpipe and two clothesline panels; a little irregularity humanizes the block.
   g.box(x-w*.41,y+h*.45,front+.12,.11,h*.76,.12,[93,103,94]);
-  if(i===2||i===6){
+  if(i===1||i===2||i===5||i===6){
    g.box(x+.1,y+5.1,front+1.68,2.8,.055,.055,[90,89,79]);
    g.box(x-.55,y+4.58,front+1.73,.82,1.02,.08,[190,177,147]);
    g.box(x+.52,y+4.72,front+1.73,.86,.76,.08,[119,145,151]);
+   g.box(x+1.12,y+4.83,front+1.73,.48,.62,.08,[173,126,91]);
   }
  });
 }

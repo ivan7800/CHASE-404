@@ -1048,3 +1048,8 @@
 - Geometría de ciudad: 382.173 → 399.165 vértices (+4,45 %). Se conserva el límite automatizado de 400.000; la medición real de FPS sigue pendiente.
 - Añadida prueba de regresión para la red urbana, la salida y el presupuesto geométrico.
 - La validación visual de la escena 3D requiere un navegador con WebGL operativo; esta pasada no se presenta como verificada visualmente.
+## v0.28.0 — El Carmel habitado
+
+- Se añaden prendas de tres colores a dos tendederos más de las viviendas existentes del Carmel.
+- El Archivo de Barcelona muestra las pistas como fichas de papel envejecido, con jerarquía tipográfica de expediente.
+- No se modifican la geometría de calles, las colisiones, la conducción ni el guardado.

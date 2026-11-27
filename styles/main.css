@@ -152,6 +152,14 @@
 .archive-card{width:min(820px,100%)}
 .archive-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .archive-entry{border:1px solid #49636b;border-radius:9px;background:#162630;padding:14px;min-height:132px}
+.archive-card{background:linear-gradient(145deg,#25302d,#161d1b);border-color:#9c8259;box-shadow:0 24px 90px #000b,inset 0 0 0 5px #b08d5330,inset 0 0 0 7px #b08d5315}
+.archive-card .workshop-heading{border-bottom:1px solid #a78c5b;padding-bottom:16px}
+.archive-card .workshop-heading small,.archive-card .workshop-info>div{font-family:Georgia,serif;letter-spacing:.11em;color:#d3ba88}
+.archive-card .archive-entry{border-radius:2px;background:linear-gradient(135deg,#dfd0a7,#c8b88f);border:1px solid #806b43;box-shadow:inset 0 0 0 3px #fff2;}
+.archive-card .archive-entry strong{font-family:Georgia,serif;color:#3b3427;letter-spacing:.045em}
+.archive-card .archive-entry small{color:#64583f}
+.archive-card .archive-entry p{font-family:Georgia,serif;color:#393528;font-size:13px}
+.archive-card .archive-entry.unlocked{background:linear-gradient(135deg,#e8dbb9,#d3c29a);border-color:#b18c4c}
 .archive-entry.unlocked{border-color:#b99c66;background:linear-gradient(140deg,#283639,#162630)}
 .archive-entry>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:7px}
 .archive-entry strong{color:#e8c98c;font-size:13px;letter-spacing:.035em}
