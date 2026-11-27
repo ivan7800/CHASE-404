@@ -1,3 +1,9 @@
+## v0.27.0 — Silueta y sonido de barrio
+
+- Viviendas del Carmel con tres formas de cubierta distribuidas de forma determinista sobre las parcelas existentes.
+- Bruma cálida en el horizonte durante la conducción urbana, conservando la iluminación de los vehículos y los tres ajustes de hora.
+- Capas sonoras del tráfico, voces, ladera y puerto con cambios suaves de volumen y filtro según el entorno.
+
 ## v0.26.0 — Identidad urbana
 
 - Rótulos legibles en el taller y el garaje que orientan la primera salida del Carmel.

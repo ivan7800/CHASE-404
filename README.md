@@ -1,6 +1,6 @@
 # CHASE 404 — Barcelona 1984
 
-**Versión 0.26.0 ALPHA · Identidad urbana.** El taller y el garaje del Carmel tienen rótulos visibles al conducir. Gràcia incorpora zócalos cerámicos y toldos, el Eixample un ritmo de portales y cornisas, y tres naves del puerto cubiertas industriales escalonadas. Son detalles integrados en edificios existentes, sin alterar calles, colisiones ni físicas. Se conservan las mejoras de conducción, minimapa y persecución de la versión anterior. [Diseño de campaña](CAMPAÑA.md).
+**Versión 0.27.0 ALPHA · Barrios con relieve y ambiente.** Las viviendas del Carmel alternan terrazas, cubiertas inclinadas y azoteas con depósitos. La bruma cálida da profundidad a las calles al atardecer y las capas sonoras varían lentamente según el barrio. El taller y el garaje conservan sus rótulos, y Gràcia, el Eixample y el puerto mantienen la arquitectura específica introducida en la versión anterior. No cambian calles, colisiones ni conducción. [Diseño de campaña](CAMPAÑA.md).
 
 Videojuego original de conducción arcade ambientado en una Barcelona ficticia y condensada de 1984. Incluye 15 misiones principales, dos desenlaces, tres encargos secundarios, exploración libre, seis modelos de coches, taller, garaje, secretos y personajes con historias secundarias. Se ejecuta en el navegador con WebGL y archivos locales; no requiere cuenta, servidor remoto ni servicios externos.
 
@@ -44,7 +44,7 @@ Los ajustes y avances se almacenan en `localStorage` del navegador. Borrar datos
 
 ## Verificación y estado
 
-Consulta [QA v0.26.0](QA_v0.26.0.md) para el alcance de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
+Consulta [QA v0.27.0](QA_v0.27.0.md) para el alcance de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
 
 Consulta [QA_v0.20.0.md](QA_v0.20.0.md) para la validación de esta versión. La geometría y los nuevos corredores urbanos se documentan en [QA_v0.19.0.md](QA_v0.19.0.md). La muestra anterior del Carmel está en [QA_v0.18.0.md](QA_v0.18.0.md). La fase anterior se documenta en [QA_v0.17.0.md](QA_v0.17.0.md). Las colisiones y el remate urbano anterior se describen en [QA_v0.16.0.md](QA_v0.16.0.md).
 

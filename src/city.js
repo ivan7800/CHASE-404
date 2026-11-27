@@ -434,6 +434,21 @@ function buildHousing(g){
    const pal=palette[Math.floor(rnd()*palette.length)];
    boxAt(g,x,z,w,h-.55,d,pal.wall,ground);boxAt(g,x, z,w+.7,.45,d+.7,selfBuilt?[91,80,68]:pal.roof,ground+h-.65);
    if(!selfBuilt){
+    // Roof forms belong to the same footprint as the house. They distinguish
+    // inhabited terraces from taller blocks, including in the chase camera.
+    const type=(ix+iz+k)%3,roof=ground+h-.425;
+    if(type===0){
+     g.box(x,roof+.55,z,w+.35,1.1,.42,[126,107,87]);
+     for(const side of [-1,1])g.box(x+side*(w/2),roof+.45,z,.34,.9,d+.28,[126,107,87]);
+     g.box(x+w*.19,roof+1.14,z-d*.12,w*.34,2.2,d*.43,[160,146,122]);
+    }else if(type===1){
+     g.taperedBox(x,roof,z,[w+.8,d+.8],[w-.8,d-1.1],roof+1.2,pal.roof);
+    }else{
+     for(const side of [-1,1])g.box(x,roof+.46,z+side*d/2,w+.28,.92,.32,[157,138,110]);
+     g.box(x-w*.18,roof+1.02,z+d*.17,2.1,1.75,1.8,[99,112,111]);
+    }
+   }
+   if(!selfBuilt){
     // Keep the existing random sequence so later parcels and saved routes stay fixed.
     const samples=Math.max(2,Math.floor(h/4))*Math.max(2,Math.floor(w/9));
     const windowLight=Array.from({length:samples},()=>rnd()>.89);

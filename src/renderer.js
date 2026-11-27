@@ -86,7 +86,11 @@ void main(){
  float windows=1.0-step(.013,length(vColor-vec3(207.0,166.0,92.0)/255.0));
  col+=vec3(1.0,.57,.22)*uLamps*min(1.0,lampA+lampB+windows*.58);
  float fog=smoothstep(uFogStart,uFogEnd,vDistance)*uFogStrength;
- col=mix(col,uSky,fog);
+ // The low horizon carries a little of the late sun. Upper rooflines retain
+ // their color, giving the descending streets a more legible depth cue.
+ float low=1.0-smoothstep(8.0,65.0,vWorldPosition.y-uCameraPos.y);
+ vec3 haze=uSky+vec3(.20,.075,-.035)*uWarmth*low;
+ col=mix(col,haze,fog);
  gl_FragColor=vec4(pow(max(col,vec3(0.0)),vec3(.96)),1.0);
 }`;
 function shader(gl,type,text){const sh=gl.createShader(type);gl.shaderSource(sh,text);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}

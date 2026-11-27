@@ -62,7 +62,14 @@ export class EngineAudio {
   this.wind.gain.gain.setTargetAtTime(f.wind,t,.16);
   this.tires.gain.gain.setTargetAtTime(f.tires,t,.08);
   this.tires.filter.frequency.setTargetAtTime(450+f.speed*800,t,.09);
-  for(const [key,node] of Object.entries(this.ambience))node.gain.gain.setTargetAtTime(f[key],t,.35);
+  // Slow, asynchronous envelopes keep each district from sounding like a
+  // constant noise bed. Values stay inside the same bounded soundFrame mix.
+  const motion={traffic:.84+.16*Math.sin(t*.37),voices:.73+.27*Math.sin(t*.61+1.3),hills:.80+.20*Math.sin(t*.21+2.5),industrial:.77+.23*Math.sin(t*.49+.8)};
+  for(const [key,node] of Object.entries(this.ambience))node.gain.gain.setTargetAtTime(f[key]*motion[key],t,.35);
+  this.ambience.traffic.filter.frequency.setTargetAtTime(220+f.speed*170,t,.35);
+  this.ambience.voices.filter.frequency.setTargetAtTime(f.district==='gracia'?1050:800,t,.5);
+  this.ambience.hills.filter.frequency.setTargetAtTime(f.district==='montjuic'?430:310,t,.5);
+  this.ambience.industrial.filter.frequency.setTargetAtTime(f.district==='port'?145:95,t,.5);
   const sweep=Math.sin(t*Math.PI*1.5);
   for(const [i,s] of this.siren.entries()){
    s.osc.frequency.setTargetAtTime(s.base+(i===0?1:-1)*sweep*90,t,.07);
