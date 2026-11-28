@@ -1,6 +1,6 @@
 # CHASE 404 — Barcelona 1984
 
-**Versión 0.28.0 ALPHA · El Carmel habitado.** Más viviendas muestran ropa tendida con colores variados y el Archivo de Barcelona adopta el aspecto de un expediente de 1984, con fichas de papel envejecido para las pistas. Se conservan la arquitectura de barrios, la iluminación y el ambiente sonoro de la versión anterior. No cambian calles, colisiones ni conducción. [Diseño de campaña](CAMPAÑA.md).
+**Versión 0.29.0 ALPHA · Calles habitadas.** Más peatones recorren aceras verificadas en Carmel, Gràcia, Guinardó, Eixample y el puerto; la ciudad usa hasta doce coches de tráfico ambiental. Se incorporan escaparates y toldos de barrio en fachadas existentes de Gràcia y el Guinardó. El trazado, las aceras y las físicas de conducción se conservan.
 
 Videojuego original de conducción arcade ambientado en una Barcelona ficticia y condensada de 1984. Incluye 15 misiones principales, dos desenlaces, tres encargos secundarios, exploración libre, seis modelos de coches, taller, garaje, secretos y personajes con historias secundarias. Se ejecuta en el navegador con WebGL y archivos locales; no requiere cuenta, servidor remoto ni servicios externos.
 
@@ -44,7 +44,7 @@ Los ajustes y avances se almacenan en `localStorage` del navegador. Borrar datos
 
 ## Verificación y estado
 
-Consulta [QA v0.28.0](QA_v0.28.0.md) para el alcance de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
+Consulta [QA v0.29.0](QA_v0.29.0.md) para el alcance de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
 
 Consulta [QA_v0.20.0.md](QA_v0.20.0.md) para la validación de esta versión. La geometría y los nuevos corredores urbanos se documentan en [QA_v0.19.0.md](QA_v0.19.0.md). La muestra anterior del Carmel está en [QA_v0.18.0.md](QA_v0.18.0.md). La fase anterior se documenta en [QA_v0.17.0.md](QA_v0.17.0.md). Las colisiones y el remate urbano anterior se describen en [QA_v0.16.0.md](QA_v0.16.0.md).
 

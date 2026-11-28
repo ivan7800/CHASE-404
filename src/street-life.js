@@ -34,7 +34,7 @@ export function startStreetJob(job,impacts) {
 }
 
 // Fixed sidewalk walks. Validate candidate pavements against the real geometry once at startup.
-const walkLines=[[0,4],[0,6],[1,2],[4,2],[7,0],[11,2],[15,2],[18,0],[20,2],[25,1],[28,1],[30,1]];
+const walkLines=[[0,4],[0,6],[1,2],[4,2],[7,0],[11,2],[15,2],[18,0],[20,2],[25,1],[28,1],[30,1],[2,1],[3,2],[8,1],[16,1],[19,2],[22,1],[26,2],[29,2],[32,2],[35,1],[37,2],[38,1]];
 const walks=walkLines.flatMap(([road,index],i)=>{
  const [a,b]=CITY.streets[road].slice(index,index+2);
  if(!b)return [];
@@ -48,14 +48,14 @@ const walks=walkLines.flatMap(([road,index],i)=>{
    const px=x+dx/length*span*t,pz=z+dz/length*span*t,street=nearestStreet(px,pz);
    return street.distance<street.roadHalf+.35||cityBuildingAt(px,pz,.65);
   }))continue;
-  return [{x,z,dx:dx/length,dz:dz/length,span,phase:i*11,variant:i%3}];
+  return [{x,z,dx:dx/length,dz:dz/length,span,phase:i*11,variant:i%5}];
  }
  return [];
 });
 
 export function streetPedestrians(time,viewer) {
  return walks.flatMap(walk=>{
-  if(Math.hypot(viewer.x-walk.x,viewer.z-walk.z)>145)return [];
+  if(Math.hypot(viewer.x-walk.x,viewer.z-walk.z)>185)return [];
   const cycle=(time*(1.15+walk.variant*.2)+walk.phase)%(walk.span*2);
   const outward=cycle<walk.span,distance=outward?cycle:walk.span*2-cycle;
   return [{id:'resident',x:walk.x+walk.dx*distance,z:walk.z+walk.dz*distance,

@@ -1053,3 +1053,9 @@
 - Se añaden prendas de tres colores a dos tendederos más de las viviendas existentes del Carmel.
 - El Archivo de Barcelona muestra las pistas como fichas de papel envejecido, con jerarquía tipográfica de expediente.
 - No se modifican la geometría de calles, las colisiones, la conducción ni el guardado.
+## v0.29.0 — Calles habitadas
+
+- Más paseos peatonales validados sobre las aceras existentes, repartidos por los corredores urbanos.
+- El tráfico ambiental urbano usa los doce vehículos permitidos por el sistema; los circuitos mantienen nueve vehículos.
+- Escaparates y toldos compactos en fachadas de Gràcia y Guinardó.
+- Se conserva la red de calles y aceras; malla urbana: 384.996 vértices, bajo el límite de 385.000.

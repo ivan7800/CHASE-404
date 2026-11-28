@@ -1447,6 +1447,9 @@ function buildDistrictCorridors019(g){
    for(let stripe=0;stripe<5;stripe++)
     g.box(x-3.36+stripe*1.68,y+3.45,1.02+front,1.6,.13,1.15,stripe%2?[191,173,136]:[112,132,115]);
   }
+  // Compact recessed shopfront and period awning on each Gràcia block.
+  if(i!==2)g.box(x,y+1.55,front+.34,7.1,2.55,.16,[54,69,70]);
+  g.box(x,y+3.02,front+.83,8.2,.30,.94,i===1?[161,104,70]:[115,121,91]);
  }
  for(const [i,[x,z,source]] of DISTRICT_CORRIDORS_019.guinardo.entries()){
   const y=cityElevation(x,z),w=16+(source%2)*6,front=z+8;
@@ -1459,6 +1462,9 @@ function buildDistrictCorridors019(g){
    g.box(x,y+2.2,front+.22,6.6,3.6,.16,[82,97,101]);
    g.box(x,y+4.24,front+.30,7.4,.4,.24,[178,139,94]);
   }
+  // Guinardó receives a small workshop or grocery window and a deep canopy.
+  g.box(x,y+1.52,front+.34,6.4,2.45,.16,[52,68,70]);
+  g.box(x,y+3.04,front+.82,8.4,.30,1.02,source%2?[156,101,65]:[135,124,82]);
  }
 }
 
