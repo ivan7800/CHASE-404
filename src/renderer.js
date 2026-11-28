@@ -111,8 +111,12 @@ function coloredCar(mesh,color){
 function spinX(angle){const c=Math.cos(angle),s=Math.sin(angle);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]);}
 export class Renderer{
  constructor(canvas){
-  this.canvas=canvas;this.gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'}) ||canvas.getContext('experimental-webgl');
-  if(!this.gl)throw Error('Tu navegador no proporciona WebGL. Activa la aceleración por hardware.');
+  this.canvas=canvas;
+  // Do not require a discrete/high-performance GPU or multisampling: both can
+  // make context creation fail on laptops, integrated GPUs and hosted browsers.
+  const contextOptions={alpha:false,antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false};
+  this.gl=canvas.getContext('webgl',contextOptions) ||canvas.getContext('experimental-webgl',contextOptions);
+  if(!this.gl)throw Error('No se pudo crear un contexto WebGL. Comprueba la aceleración gráfica del navegador (chrome://gpu) y vuelve a cargar el juego.');
   const gl=this.gl,prog=gl.createProgram();gl.attachShader(prog,shader(gl,gl.VERTEX_SHADER,VS));gl.attachShader(prog,shader(gl,gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
   this.program=prog;this.boundMesh=null;this.drawCalls=0;
   this.attrs=['aPos','aNormal','aColor'].map(x=>gl.getAttribLocation(prog,x));
