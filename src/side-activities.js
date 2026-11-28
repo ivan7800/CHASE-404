@@ -42,6 +42,7 @@ export function cleanSideStats(raw){
  const base={version:1,completed:0,best:null,credits:0};
  if(!v||typeof v!=='object'||Array.isArray(v)||v.version!==1)return base;
  const safe={...base,completed:validCount(v.completed),best:validBest(v.best,DELIVERY.limit),credits:Number.isSafeInteger(v.credits)&&v.credits>=0&&v.credits<=10000000?v.credits:0};
+ if(Array.isArray(v.campaignRewards))safe.campaignRewards=[...new Set(v.campaignRewards.filter(n=>Number.isInteger(n)&&n>=1&&n<=15))].slice(0,15);
  const workshop=cleanWorkshop(v.workshop);if(Object.keys(workshop).length)safe.workshop=workshop;
  const discoveries=cleanDiscoveries(v.discoveries);if(discoveries.length)safe.discoveries=discoveries;
  const contacts=cleanContacts(v.contacts);if(Object.keys(contacts).length)safe.contacts=contacts;
@@ -56,6 +57,18 @@ export function cleanSideStats(raw){
  // El histórico antiguo se consulta por sideRecord sin alterar su estructura original.
  if(Object.keys(records).length)safe.records=records;
  return safe;
+}
+/** One-time campaign payout; replaying a chapter cannot farm workshop credits. */
+export function awardCampaignReward(stats,chapter,grade='B'){
+ if(!Number.isSafeInteger(chapter)||chapter<1||chapter>15||!Number.isSafeInteger(stats?.credits)||stats.credits<0||stats.credits>10000000)return 0;
+ const claimed=Array.isArray(stats.campaignRewards)?stats.campaignRewards:[];
+ if(claimed.includes(chapter))return 0;
+ const bonus=grade==='S'?100:grade==='A'?50:0;
+ const reward=100+bonus;
+ if(stats.credits>10000000-reward)return 0;
+ stats.credits+=reward;
+ stats.campaignRewards=[...claimed,chapter];
+ return reward;
 }
 export function sideRecord(stats,id){const activity=getSideActivity(id),record=stats?.records?.[activity.id];return record&&typeof record==='object'?{completed:validCount(record.completed),best:validBest(record.best,activity.limit)}:{completed:activity.id===DELIVERY.id&&!stats?.records?validCount(stats?.completed):0,best:activity.id===DELIVERY.id&&!stats?.records?validBest(stats?.best,DELIVERY.limit):null};}
 export function awardSideRun(stats,run){
