@@ -1352,13 +1352,14 @@ const SHOP_GLYPHS_1123=Object.freeze({
  G:['011','100','101','101','011'],I:['111','010','010','010','111'],J:['001','001','001','101','010'],L:['100','100','100','100','111'],Q:['010','101','101','111','011'],
  R:['110','101','110','101','101'],S:['011','100','010','001','110'],T:['111','010','010','010','010'],U:['101','101','101','101','111']
 });
-function pixelShopName1123(g,label,x,y,z,pixel,color){
- let cursor=x;
- for(const letter of label){
+function pixelShopName1123(g,label,x,y,z,pixel,color,mirror=false){
+ let cursor=mirror?x+label.length*pixel*4:x;
+ const letters=mirror?[...label].reverse():[...label];
+ for(const letter of letters){
   const glyph=SHOP_GLYPHS_1123[letter];if(!glyph){cursor+=pixel*4;continue;}
   for(let row=0;row<glyph.length;row++)for(let col=0;col<glyph[row].length;col++)if(glyph[row][col]==='1')
-   g.box(cursor+col*pixel,y+(glyph.length-1-row)*pixel,z,pixel*.76,pixel*.76,.10,color);
-  cursor+=pixel*4;
+   g.box(cursor+(mirror?-col:col)*pixel,y+(glyph.length-1-row)*pixel,z,pixel*.76,pixel*.76,.10,color);
+  cursor+=mirror?-pixel*4:pixel*4;
  }
 }
 function buildCarmelVisualPass1123(g){
@@ -1412,7 +1413,7 @@ function buildCarmelVisualPass1123(g){
    const signW=name.length*4*.17+.55,signX=x-signW/2,signY=y+4.63;
    g.box(x,signY,front+.35,signW,.94,.20,[56,63,61]);
    g.box(x,signY,front+.48,signW-.16,.72,.08,i===4?[145,91,58]:[113,82,59]);
-   pixelShopName1123(g,name,signX+.30,signY-.27,front+.55,.17,[238,215,168]);
+   pixelShopName1123(g,name,signX+.30,signY-.27,front+.55,.17,[238,215,168],true);
    for(let stripe=0;stripe<6;stripe++)g.box(x-signW*.42+stripe*signW*.168,y+3.85,front+.86,signW*.164,.14,1.03,stripe%2?[198,177,135]:[104,122,101]);
    g.box(x,y+3.48,front+1.34,signW*.84,.35,.12,[88,76,62]);
   }
@@ -1483,7 +1484,7 @@ function buildCityLandmarks026(g){
   g.box(x,y+h+.34,z,w+1,.46,d+1,[105,93,79]);
   g.box(x,y+h+.65,front-.35,w*.74,.91,.21,iron);
   g.box(x,y+h+.65,front-.48,w*.71,.71,.08,color);
-  pixelShopName1123(g,label,x-label.length*.46,y+h+.42,front-.55,.23,cream);
+  pixelShopName1123(g,label,x-label.length*.46,y+h+.42,front-.55,.23,cream,true);
   for(const side of [-1,1]){
    g.box(x+side*(w/2-.48),y+3.1,front-.19,.48,5.7,.47,cream);
    g.box(x+side*(w/2-.48),y+6.05,front-.4,.84,.25,.75,terracotta);

@@ -1059,3 +1059,7 @@
 - El tráfico ambiental urbano usa los doce vehículos permitidos por el sistema; los circuitos mantienen nueve vehículos.
 - Escaparates y toldos compactos en fachadas de Gràcia y Guinardó.
 - Se conserva la red de calles y aceras; malla urbana: 384.996 vértices, bajo el límite de 385.000.
+## v0.30.0 — Rótulos legibles desde la calle
+
+- La tipografía de las fachadas invierte el orden de dibujo cuando la superficie se observa desde su lado opuesto, manteniendo el orden normal de lectura.
+- Los rótulos existentes conservan sus paneles opacos y reciben el ajuste direccional en los letreros de Carmel.
