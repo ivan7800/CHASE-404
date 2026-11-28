@@ -44,9 +44,7 @@ Los ajustes y avances se almacenan en `localStorage` del navegador. Borrar datos
 
 ## Verificación y estado
 
-Consulta [QA v0.31.0](QA_v0.30.0.md) para el alcance de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
-
-Consulta [QA_v0.20.0.md](QA_v0.20.0.md) para la validación de esta versión. La geometría y los nuevos corredores urbanos se documentan en [QA_v0.19.0.md](QA_v0.19.0.md). La muestra anterior del Carmel está en [QA_v0.18.0.md](QA_v0.18.0.md). La fase anterior se documenta en [QA_v0.17.0.md](QA_v0.17.0.md). Las colisiones y el remate urbano anterior se describen en [QA_v0.16.0.md](QA_v0.16.0.md).
+Consulta [QA v0.31.0](QA_v0.31.0.md) para los cambios y comprobaciones de esta versión. El botón `MAPA GENERAL` permite cambiar entre mapa de barrio y mapa completo.
 
 - `npm run audit`: sintaxis, tests, assets, conexiones estáticas de UI y puerta de distribución.
 - `npm run release:gate`: presencia de recursos, consistencia de versión y archivos de publicación.
@@ -56,7 +54,7 @@ Consulta [QA_v0.20.0.md](QA_v0.20.0.md) para la validación de esta versión. La
 
 Para solucionar incidencias de inicio, consulta **[PRIMER_ARRANQUE.md](PRIMER_ARRANQUE.md)**. La prueba HTTP local se ejecuta con `python3 tools/first_run_check.py` (Windows: `py -3 tools\first_run_check.py`). No valida WebGL ni clics reales.
 
-Consulta [QA_FASE_10_3.md](QA_FASE_10_3.md), [QA_FASE_10_2.md](QA_FASE_10_2.md) y [QA_FASE_10_1.md](QA_FASE_10_1.md), los informes anteriores y [docs/HISTORICO_README.md](docs/HISTORICO_README.md) para el historial técnico. La licencia MIT se incluye en [LICENSE](LICENSE).
+La licencia MIT se incluye en [LICENSE](LICENSE).
 
 ## Aceptación del candidato
 
